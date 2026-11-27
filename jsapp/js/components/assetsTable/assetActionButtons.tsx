@@ -417,13 +417,14 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
     const userCanEdit = true
     const hasDetailsEditable = assetType === ASSET_TYPES.template.id || assetType === ASSET_TYPES.collection.id
     const isCollection = assetType === ASSET_TYPES.collection.id
+    const assetName = assetUtils.getAssetDisplayName(this.props.asset).final
     const downloads = isCollection ? [] : this.props.asset.downloads.filter((dl) => dl.format !== 'xml')
 
     return (
       <menu className='asset-action-buttons'>
         {userCanEdit && !isCollection && (
-          <Link to={this.getFormBuilderLink()}>
-            <Button type='text' size='m' tooltip={t('Edit')} tooltipPosition='right' startIcon='edit' />
+          <Link to={this.getFormBuilderLink()} aria-label={t('Edit ##name##').replace('##name##', assetName)}>
+            <Button type='text' size='m' tooltip={t('Edit')} tabIndex={-1} tooltipPosition='right' startIcon='edit' />
           </Link>
         )}
 
@@ -444,6 +445,7 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
             size='m'
             onClick={this.showTagsModal.bind(this)}
             tooltip={t('Labels')}
+            aria-label={t('Labels ##name##').replace('##name##', assetName)}
             tooltipPosition='right'
             startIcon='tag'
           />
@@ -455,16 +457,24 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
             size='m'
             onClick={this.clone.bind(this)}
             tooltip={t('Clone')}
+            aria-label={t('Clone ##name##').replace('##name##', assetName)}
             tooltipPosition='right'
             startIcon='duplicate'
           />
         )}
 
         {downloads.map((dl) => (
-          <a href={dl.url} key={`dl-${dl.format}`}>
+          <a
+            href={dl.url}
+            key={`dl-${dl.format}`}
+            aria-label={t('Download ##format## ##name##')
+              .replace('##format##', dl.format.toString().toUpperCase())
+              .replace('##name##', assetName)}
+          >
             <Button
               type='text'
               size='m'
+              tabIndex={-1}
               tooltip={`${t('Download')} ${dl.format.toString().toUpperCase()}`}
               tooltipPosition='right'
               startIcon={`file-${dl.format}` as IconName}
@@ -523,6 +533,7 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
             size='m'
             onClick={this.delete.bind(this)}
             tooltip={t('Delete')}
+            aria-label={t('Delete ##name##').replace('##name##', assetName)}
             tooltipPosition='right'
             startIcon='trash'
           />

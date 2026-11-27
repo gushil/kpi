@@ -27,3 +27,13 @@ describe('Button — OC-28460 accessible names', () => {
     chai.expect(screen.getByRole('button', { name: 'Delete' })).to.not.equal(null)
   })
 })
+
+describe('Button row action names', () => {
+  it('keeps the tooltip text and starts the name with it when aria-label is set', () => {
+    const { container } = render(
+      <Button type='text' size='m' startIcon='trash' tooltip='Delete' aria-label='Delete Demographic Information' />,
+    )
+    chai.expect(screen.getByRole('button', { name: 'Delete Demographic Information' })).to.not.equal(null)
+    chai.expect(container.querySelector("span[data-tip='Delete']")).to.not.equal(null)
+  })
+})

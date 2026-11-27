@@ -91,6 +91,8 @@ export interface ButtonProps {
    * pass this only when the tooltip text is not a good spoken name.
    */
   'aria-label'?: string
+  /** Pass `-1` when a focusable parent (like a link) already provides the keyboard stop. */
+  tabIndex?: number
   /** You don't need to pass the callback for `isSubmit` option. */
   onClick?: (event: any) => void
 }
@@ -154,6 +156,7 @@ const Button = (props: ButtonProps) => {
       aria-disabled={props.isDisabled || props.isPending}
       onClick={handleClick}
       onKeyUp={onKeyUp}
+      tabIndex={props.tabIndex}
       aria-label={ariaLabel}
       aria-labelledby={props.label && !ariaLabel ? `k-button__label--${labelId}` : undefined}
       {...additionalButtonAttributes}

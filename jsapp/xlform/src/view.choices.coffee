@@ -126,9 +126,9 @@ module.exports = do ->
       @h = $("<span class=\"multioptions__drag-handle js-drag-handle\">")
       @t = $("<i class=\"k-icon k-icon-trash js-remove-option js-icon-button\" role=\"button\" tabindex=\"0\" aria-label=\"#{t("Delete choice")}\">")
       @pw = $("<div class=\"editable-wrapper js-option-label-input js-cancel-select-row\">")
-      @p = $("<input placeholder=\"#{t("No value")}\" class=\"js-cancel-select-row option-view-input\" dir=\"auto\">")
-      @c = $("<code><input type=\"text\" class=\"js-option-name-input js-cancel-select-row\"></input></code>")
-      @i = $("<code><input type=\"text\" class=\"js-option-image-input js-cancel-select-row\"></input></code>")
+      @p = $("<input placeholder=\"#{t("No value")}\" aria-label=\"#{t("Option label")}\" class=\"js-cancel-select-row option-view-input\" dir=\"auto\">")
+      @c = $("<code><input type=\"text\" aria-label=\"#{t("Option value")}\" class=\"js-option-name-input js-cancel-select-row\"></input></code>")
+      @i = $("<code><input type=\"text\" aria-label=\"#{t("Option image")}\" class=\"js-option-image-input js-cancel-select-row\"></input></code>")
       @d = $('<div class="multioptions__option__row">')
       @optionImageField = 'image'
       if @model

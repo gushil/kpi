@@ -97,7 +97,7 @@ export class FormSubScreens extends React.Component {
       <DocumentTitle title={`${docTitle} | OpenClinica`}>
         <bem.FormView>
           <bem.FormView__cell m='iframe'>
-            <iframe src={iframeUrl} />
+            <iframe src={iframeUrl} title={t('Form preview')} />
           </bem.FormView__cell>
         </bem.FormView>
       </DocumentTitle>

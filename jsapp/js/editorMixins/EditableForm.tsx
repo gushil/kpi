@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 
-import { Text } from '@mantine/core'
+import { Text, VisuallyHidden } from '@mantine/core'
 // OC fork (P1.1): AI Generator dialog + Logic Builder wiring.
 import { AiGeneratorDialog } from '@openclinica/logic-builder'
 import alertify from 'alertifyjs'
@@ -1377,6 +1377,7 @@ export default function EditableForm(props: EditableFormProps) {
                 onChange={nameChange}
                 value={state.name}
                 title={state.name}
+                aria-label={t('Form name')}
                 id='nameField'
                 dir='auto'
               />
@@ -1940,7 +1941,7 @@ export default function EditableForm(props: EditableFormProps) {
             <Modal open large onClose={hidePreview} title={t('Form Preview')}>
               <Modal.Body>
                 <div className='enketo-holder'>
-                  <iframe src={state.enketopreviewOverlay} />
+                  <iframe src={state.enketopreviewOverlay} title={t('Form preview')} />
                 </div>
               </Modal.Body>
             </Modal>
@@ -1962,6 +1963,8 @@ export default function EditableForm(props: EditableFormProps) {
 
           {/* OC fork (P1.1): AI Generator dialog (portals to document.body itself). */}
           {renderAiGeneratorDialog()}
+
+          <VisuallyHidden component='h1'>{t('Form Designer')}</VisuallyHidden>
         </div>
       </>
     </DocumentTitle>

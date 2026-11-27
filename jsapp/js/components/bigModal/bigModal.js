@@ -357,7 +357,11 @@ class BigModal extends React.Component {
           )}
           {this.props.params.type === MODAL_TYPES.ENKETO_PREVIEW && this.state.enketopreviewlink && (
             <div className='enketo-holder'>
-              <iframe src={this.state.enketopreviewlink} allow='camera *; microphone *; geolocation *' />
+              <iframe
+                src={this.state.enketopreviewlink}
+                title={t('Form preview')}
+                allow='camera *; microphone *; geolocation *'
+              />
             </div>
           )}
           {this.props.params.type === MODAL_TYPES.ENKETO_PREVIEW && !this.state.enketopreviewlink && <LoadingSpinner />}

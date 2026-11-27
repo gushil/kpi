@@ -30,3 +30,24 @@
     text-transform: uppercase;
   }
 }
+
+// Skip link (row 394): off screen until it has keyboard focus.
+.oc-skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: var(--oc-blue-text-on-grey);
+  transform: translateY(-120%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// The skip link target takes focus by script only; no ring around the whole page.
+#main-content:focus {
+  outline: none;
+}

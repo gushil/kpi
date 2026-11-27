@@ -1,3 +1,4 @@
+import { VisuallyHidden } from '@mantine/core'
 import React from 'react'
 
 import type { DragEvent } from 'react'
@@ -150,6 +151,7 @@ export default class MyLibraryRoute extends React.Component<{}, MyLibraryRouteSt
           className='dropzone'
           activeClassName='dropzone--active'
           accept={validFileTypes()}
+          inputProps={{ 'aria-label': t('Upload files') }}
         >
           <bem.LibraryActions>
             <bem.LibraryActionsButtons
@@ -183,6 +185,7 @@ export default class MyLibraryRoute extends React.Component<{}, MyLibraryRouteSt
               <Select
                 className='kobo-select'
                 classNamePrefix='kobo-select'
+                aria-label={t('Filter by type')}
                 value={this.state.typeFilterVal}
                 isClearable={false}
                 isSearchable={false}
@@ -190,6 +193,8 @@ export default class MyLibraryRoute extends React.Component<{}, MyLibraryRouteSt
                 onChange={this.onTypeFilterChange.bind(this)}
               />
             </bem.LibraryTypeFilter>
+            {/* Last child of an existing container; inside Dropzone it would land before Dropzone's own file input. */}
+            <VisuallyHidden component='h1'>{t('Library')}</VisuallyHidden>
           </bem.LibraryActions>
 
           <bem.Breadcrumbs m='gray-wrapper'>
