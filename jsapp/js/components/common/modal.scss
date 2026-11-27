@@ -3,6 +3,7 @@
 @use 'scss/libs/_mdl';
 @use 'scss/_variables';
 @use 'scss/mixins';
+@use 'scss/oc/target-size';
 
 $z-modal-backdrop: 1101;
 $z-enketo-iframe-icon: 1100;
@@ -131,6 +132,7 @@ $z-modal-x: 10;
   margin: 10px 5px;
   font-size: 20px;
   cursor: pointer;
+  @include target-size.min-target;
 
   i {
     display: block;

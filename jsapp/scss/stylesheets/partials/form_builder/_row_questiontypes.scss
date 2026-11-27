@@ -1,4 +1,5 @@
 @use 'scss/colors';
+@use 'scss/oc/target-size';
 @use 'scss/libs/_mdl';
 
 // ==========================================================================
@@ -73,6 +74,7 @@
   line-height: 1em;
   font-size: 20px;
   cursor: pointer;
+  @include target-size.min-target;
 
   &:hover {
     color: colors.$kobo-gray-800;
@@ -93,7 +95,8 @@ input.row__questiontypes__new-question-name {
 
 .row__questiontypes--namer {
   height: 68px;
-  padding: 15px 10px;
+  // Right padding keeps the 24px close (absolute, top right) off the Add Question button.
+  padding: 15px calc(#{target-size.$oc-min-target} + 10px) 15px 10px;
   margin-bottom: 20px;
 
   form {

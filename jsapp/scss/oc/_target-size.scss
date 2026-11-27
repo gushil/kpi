@@ -1,0 +1,11 @@
+// Minimum size of a pointer target (WCAG 2.5.8 Target Size (Minimum), 24x24 CSS px).
+// Defined once; include the mixin on any small icon-only control.
+$oc-min-target: 24px;
+
+@mixin min-target {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: $oc-min-target;
+  min-height: $oc-min-target;
+}

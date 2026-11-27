@@ -129,6 +129,25 @@
   }
 }
 
+// Very narrow screens: let the search drop below the logo instead of overlapping it.
+@include breakpoints.breakpoint(veryNarrow) {
+  .mdl-layout__header {
+    .mdl-layout__header-row {
+      height: auto;
+      flex-wrap: wrap;
+    }
+
+    .mdl-layout__header-searchers {
+      flex-basis: 100%;
+      min-width: 0;
+    }
+
+    .search {
+      width: calc(100% - 12px);
+    }
+  }
+}
+
 .popover-menu--account-menu {
   .popover-menu__content {
     min-width: 240px;

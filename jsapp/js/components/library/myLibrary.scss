@@ -1,6 +1,8 @@
 @use 'scss/colors';
 @use 'scss/z-indexes';
 @use 'scss/_variables';
+@use 'scss/breakpoints';
+@use 'scss/oc/target-size';
 
 .library-actions {
   position: absolute;
@@ -17,6 +19,7 @@
     padding-top: 3px;
 
     .library-actions-buttons__button {
+      @include target-size.min-target;
       cursor: pointer;
       margin-right: 5px;
       color: colors.$kobo-gray-40;
@@ -42,6 +45,28 @@
       min-width: 150px;
     }
 
+  }
+}
+
+// Narrow screens (400% zoom): put the actions in the flow instead of over the
+// breadcrumbs, and let the table size to its content with its own vertical scroll.
+// Must stay after the desktop rules above to override them.
+@include breakpoints.breakpoint(veryNarrow) {
+  .library-actions {
+    position: static;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 5px;
+  }
+
+  .assets-table--MY_LIBRARY {
+    height: auto;
+
+    .assets-table__body {
+      flex: none;
+      max-height: 80vh;
+    }
   }
 }
 
