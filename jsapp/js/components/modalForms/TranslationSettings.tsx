@@ -187,6 +187,7 @@ export class TranslationSettings extends React.Component<TranslationSettingsProp
       const dialog = alertify.dialog('confirm')
       const opts = {
         title: t('Delete language?'),
+        defaultFocus: 'cancel',
         message: t('Are you sure you want to delete this language? This action is not reversible.'),
         labels: { ok: t('Delete'), cancel: t('Cancel') },
         onok: () => {
@@ -289,12 +290,15 @@ export class TranslationSettings extends React.Component<TranslationSettingsProp
     )
     // OC-28661: the editor re-initialises from the saved asset after this change,
     // so any local edits in the Form Designer will be lost.
-    if (this.props.hasUnsavedChanges?.()) {
+    const hasUnsavedChanges = this.props.hasUnsavedChanges?.()
+    if (hasUnsavedChanges) {
       message += ' ' + t('You have unsaved changes that will be discarded.')
     }
     const opts = {
       title: t('Change primary language?'),
       message,
+      // Enter must not discard the unsaved editor changes.
+      ...(hasUnsavedChanges && { defaultFocus: 'cancel' as const }),
       labels: { ok: t('Confirm'), cancel: t('Cancel') },
       onok: () => {
         const content = cloneDeep(this.state.asset.content)

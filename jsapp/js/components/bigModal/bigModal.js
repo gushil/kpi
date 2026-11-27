@@ -281,6 +281,7 @@ class BigModal extends React.Component {
     const opts = {
       title: title,
       message: message,
+      defaultFocus: 'cancel',
       labels: { ok: t('Close'), cancel: t('Cancel') },
       onok: () => pageState.hideModal(),
       oncancel: dialog.destroy,

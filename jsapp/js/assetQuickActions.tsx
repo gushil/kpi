@@ -109,6 +109,7 @@ export function deleteAsset(
   const opts = {
     title: `${t('Delete')} ${assetTypeLabel} "${safeName}"`,
     message: msg,
+    defaultFocus: 'cancel',
     labels: {
       ok: t('Delete'),
       cancel: t('Cancel'),

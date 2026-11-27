@@ -26,7 +26,7 @@ interface AlertifyDialogSettings {
   } | null
   onok?: Function | null
   oncancel?: Function | null
-  defaultFocus?: boolean | null
+  defaultFocus?: 'ok' | 'cancel' | null
   reverseButtons?: boolean | null
 }
 
@@ -104,7 +104,7 @@ interface AlertifyDialogInstance {
     buttonTemplate: HTMLElement
   }
   get: (key: string) => any
-  hooks: {}
+  hooks: { onshow?: () => void; onclose?: () => void }
   isMaximized: Function
   isModal: Function
   isOpen: Function

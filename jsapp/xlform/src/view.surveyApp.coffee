@@ -884,6 +884,7 @@ module.exports = do ->
       dialog = alertify.dialog('confirm')
       opts =
         title: t('Delete question')
+        defaultFocus: 'cancel'
         message: t('Are you sure you want to delete this question?') + " " + t("This action cannot be undone.")
         labels:
           ok: t('Yes')
@@ -952,6 +953,7 @@ module.exports = do ->
       rows = @selectedRows()
       opts =
         title: t('Delete selected questions')
+        defaultFocus: 'cancel'
         message: t('Are you sure you want to delete these questions?') + " " + t("This action cannot be undone.")
         labels:
           ok: t('Yes')

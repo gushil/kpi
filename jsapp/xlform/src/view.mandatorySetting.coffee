@@ -169,6 +169,7 @@ module.exports = do ->
             dialog = alertify.dialog('confirm')
             dialog.set(
               title: t('Discard Required expression?')
+              defaultFocus: 'cancel'
               message: t('This will discard the current conditional Required expression. Continue?')
               labels:
                 ok: t('Confirm')

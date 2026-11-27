@@ -231,6 +231,7 @@ export class TranslationTable extends React.Component {
       const dialog = alertify.dialog('confirm')
       const opts = {
         title: t('Go back?'),
+        defaultFocus: 'cancel',
         message: t('You will lose all unsaved changes.'),
         labels: { ok: t('Confirm'), cancel: t('Cancel') },
         onok: this.showManageLanguagesModal.bind(this),
