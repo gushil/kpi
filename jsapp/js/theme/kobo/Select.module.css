@@ -7,8 +7,10 @@
   }
 }
 
-.input:focus-visible:not([data-error]) {
-  box-shadow: 0 0 0 2px var(--mantine-color-blue-7);
+.input:focus-visible {
+  /* Mantine sets outline: none on inputs, so restore the standard ring. */
+  outline: 2px solid var(--oc-focus, #0070dc);
+  outline-offset: 2px;
 }
 
 /* Hides caret in FF */

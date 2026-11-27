@@ -33,12 +33,6 @@ describe('AssetNavigatorCard — OC-28489 non-drag add button', () => {
     chai.expect(btn).to.exist
   })
 
-  it('add button carries the CSS class used for the focus-ring rule', () => {
-    const { getByRole } = renderCard()
-    const btn = getByRole('button', { name: 'Add to form' })
-    chai.expect(btn.classList.contains('asset-navigator-card__add-btn')).to.equal(true)
-  })
-
   it('calls onAdd with the asset uid when the button is clicked', () => {
     const calls: string[] = []
     const { getByRole } = renderCard({ onAdd: (uid) => calls.push(uid) })

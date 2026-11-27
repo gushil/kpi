@@ -37,6 +37,12 @@
     padding: 20px 30px;
     border-radius: 10px;
 
+    // This panel is dark, so keyboard focus uses the white ring
+    // (as .oc-on-dark does elsewhere) instead of the blue one.
+    :focus-visible {
+      outline-color: var(--oc-focus-on-dark, #ffffff);
+    }
+
     label {
       display: inline-block;
       margin-bottom: 2px;
@@ -148,18 +154,7 @@
         background-color: colors.$kobo-mid-red;
         color: colors.$kobo-white;
       }
-
-      &:focus {
-        outline-offset: 0;
-      }
     }
-  }
-
-  a:focus-visible {
-    // ux/accessibility: bring back the tabfocus ring              // Ours (fallback)                // Firefox
-    outline-color: -webkit-focus-ring-color; // Chrome & Safari
-    outline-offset: 4px;
-    outline-style: auto;
   }
 
   .registration--logo {
@@ -259,10 +254,6 @@
 
 .registration button[type='submit'] {
   margin-top: 28px;
-
-  &:focus {
-    outline: 2px solid colors.$kobo-light-storm;
-  }
 }
 
 .registration {

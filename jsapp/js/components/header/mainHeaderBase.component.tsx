@@ -16,8 +16,9 @@ interface MainHeaderBaseProps {
  */
 export default class MainHeaderBase extends React.Component<MainHeaderBaseProps> {
   render() {
+    // `oc-on-dark` turns the focus ring white on the dark header.
     return (
-      <bem.MainHeader className='mdl-layout__header'>
+      <bem.MainHeader className='mdl-layout__header oc-on-dark'>
         <div className='mdl-layout__header-row'>{this.props.children}</div>
       </bem.MainHeader>
     )

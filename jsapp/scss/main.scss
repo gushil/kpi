@@ -65,3 +65,20 @@
 
 // Print stylesheet
 @include meta.load-css('./libs/print');
+
+// (WCAG 2.4.7) Global keyboard focus indicator. Must stay the last
+// rule in this stylesheet, without !important, so it beats every rule of
+// equal specificity; a more specific `:focus { outline: none }` still wins,
+// so such a rule must draw its own ring. Add `oc-on-dark` to coloured/dark surfaces.
+:focus-visible {
+  outline: 2px solid var(--oc-focus, #0070dc);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.oc-on-dark :focus-visible {
+  outline-color: var(--oc-focus-on-dark, #ffffff);
+}
