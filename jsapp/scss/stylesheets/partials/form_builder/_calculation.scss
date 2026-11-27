@@ -46,7 +46,7 @@
     display: block;
     width: 100%;
     background-color: colors.$kobo-white;
-    border: 1px solid #CBD5E1;
+    border: 1px solid var(--oc-gray-ui-on-grey);
     border-radius: 4px;
     padding: 7px 10.5px;
     font-size: 13px;
@@ -61,7 +61,7 @@
     }
 
     &::placeholder {
-      color: #94A3B8;
+      color: var(--oc-gray-text);
       font-family: monospace;
     }
   }
@@ -70,7 +70,7 @@
     display: block;
     width: 100%;
     background-color: colors.$kobo-white;
-    border: 1px solid #CBD5E1;
+    border: 1px solid var(--oc-gray-ui-on-grey);
     border-radius: 4px;
     padding: 5px 10.5px;
     padding-right: 29px;

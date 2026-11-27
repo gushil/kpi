@@ -35,12 +35,12 @@ export const ButtonThemeKobo = Button.extend({
           '--button-hover': theme.colors.blue[5],
         }),
         ...(props.variant === 'light' && {
-          '--button-color': theme.colors.blue[5],
+          '--button-color': 'var(--oc-blue-text-on-grey)',
           '--button-bg': theme.colors.blue[9],
           '--button-hover': theme.colors.blue[8],
         }),
         ...(props.variant === 'outline' && {
-          '--button-bd': '1px solid var(--mantine-color-gray-6)',
+          '--button-bd': '1px solid var(--oc-gray-ui)',
           '--button-color': theme.colors.gray[2],
           '--button-hover': theme.colors.gray[7],
         }),

@@ -133,7 +133,7 @@ $k-select-menu-padding: 6px;
 .k-select.k-select--has-error {
   &.k-select--type-outline {
     .k-select__trigger {
-      border-color: colors.$kobo-mid-red;
+      border-color: var(--oc-red-ui);
     }
   }
 
@@ -231,7 +231,7 @@ $k-select-menu-padding: 6px;
 .k-select.k-select--type-gray {
   &.k-select--is-menu-visible {
     .k-select__trigger {
-      border-color: colors.$kobo-mid-blue;
+      border-color: var(--oc-blue-ui-light);
 
       &:focus-within {
         @include mixins.default-ui-focus;
@@ -240,7 +240,7 @@ $k-select-menu-padding: 6px;
       &:has(:focus-visible) {
         // Ring for the search box inside (its own outline is removed),
         // keyboard focus only.
-        outline: 2px solid var(--oc-focus, #0070dc);
+        outline: 2px solid var(--oc-focus);
         outline-offset: 2px;
       }
 
@@ -252,7 +252,7 @@ $k-select-menu-padding: 6px;
   }
 
   .k-select__trigger .k-icon {
-    color: colors.$kobo-gray-500;
+    color: var(--oc-gray-ui);
   }
 }
 
@@ -282,13 +282,13 @@ $k-select-menu-padding: 6px;
 
 .k-select.k-select--type-outline {
   .k-select__trigger {
-    border-color: colors.$kobo-gray-300;
+    border-color: var(--oc-gray-ui);
     background-color: colors.$kobo-white;
   }
 
   &:not(.k-select--is-menu-visible) .k-select__trigger:hover,
   &.k-select--is-pending .k-select__trigger {
-    border-color: colors.$kobo-gray-400;
+    border-color: colors.$kobo-gray-700;
     color: colors.$kobo-gray-800;
   }
 
@@ -303,7 +303,7 @@ $k-select-menu-padding: 6px;
       &:has(:focus-visible) {
         // Ring for the search box inside (its own outline is removed),
         // keyboard focus only.
-        outline: 2px solid var(--oc-focus, #0070dc);
+        outline: 2px solid var(--oc-focus);
         outline-offset: 2px;
       }
 
@@ -315,7 +315,7 @@ $k-select-menu-padding: 6px;
   }
 
   .k-select__trigger .k-icon {
-    color: colors.$kobo-gray-400;
+    color: var(--oc-gray-ui);
   }
 }
 
@@ -332,7 +332,7 @@ $k-select-menu-padding: 6px;
   // Smaller than the design, because there is also a single whitespace
   // character between the label and this mark
   margin-left: 2px;
-  color: colors.$kobo-mid-red;
+  color: var(--oc-red-text);
   font-size: 14px;
   // Magic number to align it similarly to Figma designs
   line-height: 16px;

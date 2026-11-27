@@ -65,7 +65,7 @@
     cursor: pointer;
 
     &:hover {
-      color: variables.$linkColor;
+      color: var(--oc-blue-text);
     }
 }
 
@@ -130,6 +130,6 @@
   padding: 10px 0;
 
   i {
-    color: colors.$kobo-blue;
+    color: var(--oc-blue-text);
   }
 }

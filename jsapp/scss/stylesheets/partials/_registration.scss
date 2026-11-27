@@ -40,7 +40,7 @@
     // This panel is dark, so keyboard focus uses the white ring
     // (as .oc-on-dark does elsewhere) instead of the blue one.
     :focus-visible {
-      outline-color: var(--oc-focus-on-dark, #ffffff);
+      outline-color: var(--oc-focus-on-dark);
     }
 
     label {

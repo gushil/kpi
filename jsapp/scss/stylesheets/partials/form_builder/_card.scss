@@ -74,14 +74,14 @@
         }
 
         .ui-resizable-handle {
-            color: colors.$kobo-gray-65;
+            color: var(--oc-gray-ui);
         }
 
         .ui-resizable-s {
-            border-top: 1px solid colors.$kobo-gray-85;
+            border-top: 1px solid var(--oc-gray-ui);
 
             &:hover {
-                border-top: 1px solid darken(colors.$kobo-gray-85, 20%);
+                border-top: 1px solid colors.$kobo-gray-700;
             }
         }
     }
@@ -93,7 +93,7 @@
     .card__header-name {
         text-align: right;
         padding-bottom: 10px;
-        color: colors.$kobo-gray-65;
+        color: var(--oc-gray-text);
 
         &:focus {
             color: colors.$kobo-gray-14;
@@ -107,8 +107,8 @@
           }
 
         &::placeholder {
-            color: inherit;
-            opacity: 0.6;
+            color: var(--oc-gray-text);
+            opacity: 1;
         }
     }
 
@@ -124,12 +124,17 @@
 
     .card__option-translation {
         &--empty {
-            opacity: 0.6;
+            color: var(--oc-gray-text);
+            opacity: 1;
         }
     }
 
     &.card--shaded .card__header-title {
         opacity: 0.3;
+    }
+
+    &.card--error .card__header-title {
+        color: var(--oc-gray-text-on-error);
     }
 }
 
@@ -147,7 +152,7 @@
         border: variables.$cardInSortBorderStyle;
 
         .card__header-title {
-            color: variables.$cardInSortBorderColor;
+            color: var(--oc-blue-text);
         }
     }
 }
@@ -285,11 +290,11 @@ $cardIndicatorIconWidth: 21px;
     }
 
     &.card__buttons__button--blue {
-        color: colors.$kobo-blue;
+        color: var(--oc-blue-ui-on-grey);
     }
 
     &.card__buttons__button--teal {
-        color: colors.$kobo-teal;
+        color: var(--oc-teal-ui-on-grey);
     }
 
     &.card__buttons__button--delete {
@@ -308,12 +313,14 @@ $cardIndicatorIconWidth: 21px;
     &.card__buttons__button--activated {
         color: colors.$kobo-gray-700;
         background-color: colors.$kobo-gray-300;
-        opacity: 1;
     }
 
-    &:hover,
+    &:hover {
+        background-color: colors.$kobo-gray-200;
+    }
+
     &.card__buttons__button--activated:hover {
-        opacity: 0.5;
+        background-color: colors.$kobo-gray-300;
     }
 
     .k-icon {

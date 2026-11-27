@@ -43,8 +43,8 @@
     // Checked
     .checkbox__input:checked {
       color: colors.$kobo-white;
-      border-color: colors.$kobo-mid-blue;
-      background-color: colors.$kobo-mid-blue;
+      border-color: var(--oc-blue-ui-light);
+      background-color: var(--oc-blue-ui-light);
     }
   }
 
@@ -69,8 +69,8 @@
     appearance: none;
     position: relative;
     margin: 0;
-    color: colors.$kobo-gray-500;
-    border: 1px solid colors.$kobo-gray-500;
+    color: var(--oc-gray-ui);
+    border: 1px solid var(--oc-gray-ui);
     background-color: colors.$kobo-white;
     width: 20px;
     height: 20px;

@@ -194,7 +194,7 @@ $button-border-radius: 6px;
 .k-button.k-button--type-primary {
   @include button-colors(
     $textColor: colors.$kobo-white,
-    $mainBgColor: colors.$kobo-blue,
+    $mainBgColor: var(--oc-blue-text),
     $hoverBgColor: colors.$kobo-hover-blue,
   );
 }

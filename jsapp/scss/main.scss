@@ -71,7 +71,7 @@
 // equal specificity; a more specific `:focus { outline: none }` still wins,
 // so such a rule must draw its own ring. Add `oc-on-dark` to coloured/dark surfaces.
 :focus-visible {
-  outline: 2px solid var(--oc-focus, #0070dc);
+  outline: 2px solid var(--oc-focus);
   outline-offset: 2px;
 }
 
@@ -80,5 +80,5 @@
 }
 
 .oc-on-dark :focus-visible {
-  outline-color: var(--oc-focus-on-dark, #ffffff);
+  outline-color: var(--oc-focus-on-dark);
 }

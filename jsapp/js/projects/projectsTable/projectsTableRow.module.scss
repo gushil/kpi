@@ -205,7 +205,7 @@ $projects-table-row-height: 36px;
       @include mixins.default-ui-focus;
       // The standard focus ring, restated so the hover outlines above
       // (higher specificity than the global rule) don't replace it.
-      outline: 2px solid var(--oc-focus, #0070dc);
+      outline: 2px solid var(--oc-focus);
       outline-offset: 2px;
     }
 

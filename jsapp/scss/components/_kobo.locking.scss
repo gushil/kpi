@@ -45,7 +45,7 @@
 
 .locking__level-3-plus {
   .card__header-icon {
-    color: colors.$kobo-teal;
+    color: var(--oc-teal-ui);
   }
 }
 
@@ -98,13 +98,13 @@
 
     &.locked-features__list--cans {
       .k-icon {
-        color: colors.$kobo-green;
+        color: var(--oc-green-ui);
       }
     }
 
     &.locked-features__list--cants {
       .k-icon {
-        color: colors.$kobo-mid-red;
+        color: var(--oc-red-ui);
       }
     }
   }

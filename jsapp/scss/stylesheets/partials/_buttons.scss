@@ -17,7 +17,7 @@
     white-space: nowrap;
     border-radius: 4px;
     color: colors.$kobo-white;
-    background-color: colors.$kobo-blue;
+    background-color: var(--oc-blue-text);
     height: 30px;
     line-height: 30px;
     padding: 0 20px;
@@ -27,7 +27,7 @@
     position: relative;
 
     &:hover {
-        background-color: colors.$kobo-mid-blue;
+        background-color: colors.$kobo-hover-blue;
         text-decoration: none;
     }
 

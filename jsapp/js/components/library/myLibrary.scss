@@ -22,13 +22,13 @@
       color: colors.$kobo-gray-40;
 
       &:hover {
-        color: colors.$kobo-blue;
+        color: var(--oc-blue-text-on-grey);
       }
     }
 
     &.library-actions-buttons--display-all-tags {
       .library-actions-buttons__button--all-tags-toggle {
-        color: colors.$kobo-blue;
+        color: var(--oc-blue-ui-on-grey);
       }
     }
   }

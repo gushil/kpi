@@ -109,7 +109,7 @@ $s-form-builder-content-width: 1024px;
         color: colors.$kobo-gray-700;
 
         &:hover:not([disabled]) {
-          color: colors.$kobo-teal;
+          color: var(--oc-teal-text);
         }
       }
     }
@@ -168,7 +168,7 @@ $s-form-builder-content-width: 1024px;
         font-size: 16px;
         // OpenClinica: gray underline only; blue on focus
         border: none;
-        border-bottom: 2px solid colors.$kobo-gray-400;
+        border-bottom: 2px solid var(--oc-gray-ui);
         background: transparent;
 
         &:focus {
@@ -206,7 +206,7 @@ $s-form-builder-content-width: 1024px;
       .k-button.k-button--type-secondary {
         background-color: colors.$kobo-white;
         border: 2px solid colors.$kobo-blue;
-        color: colors.$kobo-blue;
+        color: var(--oc-blue-text-on-grey);
 
         &:hover:not([disabled]) {
           background-color: colors.$kobo-bg-blue;
@@ -231,7 +231,7 @@ $s-form-builder-content-width: 1024px;
         color: colors.$kobo-gray-700;
 
         &:hover:not([disabled]) {
-          color: colors.$kobo-teal;
+          color: var(--oc-teal-text);
         }
       }
     }
@@ -243,7 +243,7 @@ $s-form-builder-content-width: 1024px;
         color: colors.$kobo-gray-700;
 
         &:hover {
-          color: colors.$kobo-teal;
+          color: var(--oc-teal-ui-on-grey);
         }
       }
     }
@@ -281,7 +281,7 @@ $s-form-builder-content-width: 1024px;
 
   &.add-questions-to-library {
     .k-icon-plus {
-      color: colors.$kobo-teal;
+      color: var(--oc-teal-ui-on-grey);
       position: absolute;
       font-size: 16px;
       left: 13px;
@@ -360,7 +360,7 @@ $s-form-builder-content-width: 1024px;
   --form-card-bg: #{colors.$kobo-white};
   position: relative;
   background: var(--form-card-bg);
-  border: 1.5px solid colors.$kobo-gray-400;
+  border: 1.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 3px;
   padding: 12px 6px 9px;
   display: flex;
@@ -373,7 +373,7 @@ $s-form-builder-content-width: 1024px;
   text-align: center;
 
   &:hover:not(:disabled):not(.form-style-card--selected) {
-    border-color: colors.$kobo-gray-500;
+    border-color: colors.$kobo-gray-700;
   }
 
   &--default:not(&--selected) {
@@ -571,7 +571,7 @@ $s-form-builder-content-width: 1024px;
 
     .settings__input {
       input[type='text'] {
-        border: 1px solid colors.$kobo-gray-300;
+        border: 1px solid var(--oc-gray-ui-on-grey);
       }
     }
   }

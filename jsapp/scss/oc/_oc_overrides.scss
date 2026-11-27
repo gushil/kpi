@@ -1,3 +1,28 @@
+/* Colour tokens, checked for WCAG 2.2 AA contrast (4.5 text, 3 non-text).
+ * Single source of every value; ocTokens.tests.ts checks the contrast of each. */
+:root {
+  --oc-blue-text: #0078d5;
+  --oc-blue-text-on-grey: #0065c1;
+  --oc-blue-ui-on-grey: #138deb;
+  --oc-blue-ui-light: #3f9ae4;
+  --oc-gray-text: #6a7081;
+  --oc-gray-text-on-dark: #98a0bd;
+  --oc-gray-text-on-error: #515872;
+  --oc-gray-ui: #93949b;
+  --oc-gray-ui-on-grey: #878994;
+  --oc-red-ui: #de6264;
+  --oc-red-text: #c74e52;
+  --oc-teal-text: #007883;
+  --oc-teal-ui: #28a3ae;
+  --oc-teal-ui-on-grey: #00909b;
+  --oc-amber-ui: #b7793c;
+  --oc-green-ui: #49a676;
+  --oc-green-text: #0d8244;
+  --oc-storm-fill: #6475a7;
+  --oc-focus: #0070dc;
+  --oc-focus-on-dark: #ffffff;
+}
+
 .asset-label {
   display: inline-block;
 

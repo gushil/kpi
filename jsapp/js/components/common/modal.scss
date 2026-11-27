@@ -104,7 +104,7 @@ $z-modal-x: 10;
 }
 
 .modal__tabs {
-  background: colors.$kobo-blue;
+  background: var(--oc-blue-text);
   color: colors.$kobo-white;
 }
 
@@ -137,14 +137,18 @@ $z-modal-x: 10;
     font-size: 24px;
   }
 
-  &:hover {opacity: 0.7;}
-
   // Some modals have light background for the header, so we need some other
   // color than white
   .modal-submission &,
   .modal--media-preview &,
   .modal--mfa-setup & {
     color: colors.$kobo-gray-600;
+  }
+
+  // After the variant colours, so hover wins
+  &:hover {
+    background-color: colors.$kobo-gray-200;
+    color: colors.$kobo-gray-700;
   }
 }
 
@@ -284,7 +288,7 @@ $modal-custom-header-height: 60px;
         margin-right: 6px;
 
         i.k-icon {
-          color: colors.$kobo-gray-500;
+          color: var(--oc-gray-ui);
           margin-right: 6px;
           font-size: 20px;
         }
@@ -378,7 +382,7 @@ $modal-custom-header-height: 60px;
 
   .translation-table-footer__help {
     font-size: 12px;
-    color: colors.$kobo-gray-600;
+    color: var(--oc-gray-text);
   }
 }
 
@@ -410,7 +414,7 @@ $modal-custom-header-height: 60px;
 .enketo-iframe-icon {
   color: colors.$kobo-white;
   background-image: url('~/node_modules/jquery-ui/themes/base/images/ui-icons_ffffff_256x240.png');
-  background-color: colors.$kobo-gray-500;
+  background-color: var(--oc-gray-ui);
   background-position: -81px -129px;
   position: absolute;
   right: 6px;
@@ -498,7 +502,7 @@ $modal-custom-header-height: 60px;
   .dropzone {
     background: colors.$kobo-gray-200;
     padding: 30px;
-    border: 2px dashed colors.$kobo-gray-300;
+    border: 2px dashed var(--oc-gray-ui-on-grey);
     cursor: pointer;
     border-radius: 6px;
     text-align: center;

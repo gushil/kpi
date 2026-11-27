@@ -1,5 +1,4 @@
 @use 'scss/colors';
-@use 'scss/_variables';
 @use 'scss/libs/_mdl';
 
 // ==========================================================================
@@ -145,7 +144,7 @@ input.row__questiontypes__new-question-name {
   }
 
   &:hover {
-    border-color: variables.$cardInSortBorderColor;
-    color: variables.$cardInSortBorderColor;
+    border-color: var(--oc-blue-ui-on-grey);
+    color: var(--oc-blue-text-on-grey);
   }
 }

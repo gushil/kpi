@@ -95,11 +95,11 @@
   }
 
   &.kobo-button--blue {
-    background-color: colors.$kobo-blue;
+    background-color: var(--oc-blue-text);
   }
 
   &.kobo-button--storm {
-    background-color: colors.$kobo-storm;
+    background-color: var(--oc-storm-fill);
   }
 
   &.kobo-button--red {
@@ -107,7 +107,7 @@
   }
 
   &.kobo-button--teal {
-    background-color: colors.$kobo-teal;
+    background-color: var(--oc-teal-text);
   }
 
   &.kobo-button--whitegray {

@@ -18,7 +18,7 @@ $label-leading: 20px;
 
   &.hasValue {
     .inputWrapper {
-      border-color: colors.$kobo-gray-400;
+      border-color: var(--oc-gray-ui-on-grey);
     }
   }
 
@@ -37,7 +37,7 @@ $label-leading: 20px;
 
   &.hasError {
     .inputWrapper {
-      border-color: colors.$kobo-mid-red;
+      border-color: var(--oc-red-ui);
     }
 
     .input {
@@ -77,7 +77,7 @@ $label-leading: 20px;
   align-content: flex-start;
   color: $input-color;
   background-color: colors.$kobo-white;
-  border: 1px solid colors.$kobo-gray-300;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   padding: 0; // size dictates the paddings
   border-radius: $wrapper-border-radius;
   cursor: text;
@@ -89,7 +89,7 @@ $label-leading: 20px;
   &:has(:focus-visible) {
     // The wrapper draws the focus ring for the input inside it (the
     // input fills the wrapper, so a ring on the input would hit its border).
-    outline: 2px solid var(--oc-focus, #0070dc);
+    outline: 2px solid var(--oc-focus);
     outline-offset: 2px;
   }
 }
@@ -121,7 +121,7 @@ input[class].input.input {
   }
 
   &::placeholder {
-    color: colors.$kobo-gray-600;
+    color: var(--oc-gray-text);
     opacity: 1;
   }
 }

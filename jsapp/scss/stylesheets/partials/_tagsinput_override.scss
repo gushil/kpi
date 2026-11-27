@@ -18,7 +18,7 @@ Overrides to jquery tags input CSS
 }
 
 div.tagsinput span.tag {
-  background: colors.$kobo-mid-blue;
+  background: var(--oc-blue-text);
   border: none;
   color: colors.$kobo-white;
   font-family: mdl.$font;
@@ -68,7 +68,7 @@ ul.ui-autocomplete.ui-widget-content.ui-widget {
     font-size: 12px;
 
     &:hover {
-      background: colors.$kobo-blue;
+      background: var(--oc-blue-text);
 
       a {
         color: colors.$kobo-white !important;

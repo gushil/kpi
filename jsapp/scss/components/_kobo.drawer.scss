@@ -49,12 +49,12 @@
   }
 
   &:hover {
-    color: colors.$kobo-teal;
+    color: var(--oc-teal-text);
   }
 
   &.active {
-    color: colors.$kobo-teal;
-    border-left: 3px solid colors.$kobo-teal;
+    color: var(--oc-teal-text);
+    border-left: 3px solid var(--oc-teal-ui-on-grey);
   }
 }
 
@@ -74,7 +74,7 @@
     color: colors.$kobo-gray-700;
 
     &:hover {
-      color: colors.$kobo-teal;
+      color: var(--oc-teal-ui);
     }
 
     i {

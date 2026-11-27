@@ -1,3 +1,5 @@
+@use 'scss/colors';
+
 // Appearance card-grid section
 
 .card__settings__appearance-section {
@@ -46,7 +48,7 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  color: #378ADD;
+  color: var(--oc-blue-text-on-grey);
   background: #EFF6FF;
   margin: 10px 0;
   white-space: nowrap;
@@ -91,14 +93,14 @@
   gap: 6px;
   padding: 10px 6px 8px;
   background: #fff;
-  border: 1.5px solid #CBD5E1;
+  border: 1.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 6px;
   cursor: pointer;
   text-align: center;
   transition: border-color 0.15s ease, background 0.15s ease;
 
   &:hover {
-    border-color: #94A3B8;
+    border-color: colors.$kobo-gray-700;
     background: #F8FAFC;
   }
 
@@ -107,7 +109,7 @@
     background: #EFF6FF;
 
     .appearance-card__label {
-      color: #378ADD;
+      color: var(--oc-blue-text-on-grey);
       font-weight: 600;
     }
   }
@@ -137,7 +139,7 @@
 .appearance-columns-control {
   margin-top: 12px;
   padding: 12px 14px;
-  border: 1px solid #CBD5E1;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   border-radius: 6px;
   background: #F8FAFC;
 }
@@ -153,7 +155,7 @@
   display: flex;
   background: #F1F5F9;
   border-radius: 24px;
-  border: 1px solid #E2E8F0;
+  border: 1px solid var(--oc-gray-ui-on-grey);
   padding: 3px;
   width: fit-content;
 }
@@ -173,11 +175,11 @@
   transition: background 0.15s ease, color 0.15s ease;
 
   &:hover {
-    color: #378ADD;
+    color: var(--oc-blue-text-on-grey);
   }
 
   &.is-active {
-    background: #378ADD;
+    background: var(--oc-blue-text);
     color: #fff;
     font-weight: 600;
   }
@@ -187,7 +189,7 @@
   margin-top: 8px;
   font-size: 11px;
   font-style: italic;
-  color: #64748B;
+  color: var(--oc-gray-text);
 
   code {
     font-family: Menlo, Consolas, monospace;
@@ -204,7 +206,7 @@
 .appearance-custom-input {
   width: 100%;
   padding: 6px 10px;
-  border: 1.5px solid #CBD5E1;
+  border: 1.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 6px;
   font-size: 13px;
   color: #020617;
@@ -343,7 +345,7 @@
 
 .item-width__context {
   font-size: 11px;
-  color: #64748B;
+  color: var(--oc-gray-text);
   font-style: italic;
   margin: 3px 0 0 0;
 }
@@ -364,7 +366,7 @@
 
 .item-width__advisory {
   font-size: 11px;
-  color: #94A3B8;
+  color: var(--oc-gray-text);
   font-style: italic;
   margin-top: 6px;
 }
@@ -380,7 +382,7 @@
 
 .width-card {
   background: #fff;
-  border: 0.5px solid #CBD5E1;
+  border: 0.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 5px;
   padding: 10px 6px 7px;
   display: flex;
@@ -391,7 +393,7 @@
   user-select: none;
 
   &:hover {
-    border-color: #94A3B8;
+    border-color: colors.$kobo-gray-700;
   }
 
   &.is-selected {
@@ -457,7 +459,7 @@
 
 .width-card__code {
   font-size: 9px;
-  color: #aaa;
+  color: var(--oc-gray-text);
   font-family: monospace;
   text-align: center;
 }
@@ -534,7 +536,7 @@
 
 .group-cols__instruction {
   font-size: 11px;
-  color: #64748B;
+  color: var(--oc-gray-text);
   font-style: italic;
   margin-top: 0;
   margin-bottom: 8px;
@@ -550,7 +552,7 @@
 // Same base style as .width-card
 .group-cols-card {
   background: #fff;
-  border: 0.5px solid #CBD5E1;
+  border: 0.5px solid var(--oc-gray-ui-on-grey);
   border-radius: 5px;
   padding: 10px 6px 7px;
   display: flex;
@@ -561,7 +563,7 @@
   user-select: none;
 
   &:hover {
-    border-color: #94A3B8;
+    border-color: colors.$kobo-gray-700;
   }
 
   &.is-default {
@@ -621,14 +623,14 @@
 
 .group-cols-card__code {
   font-size: 9px;
-  color: #aaa;
+  color: var(--oc-gray-text);
   font-family: monospace;
   text-align: center;
 }
 
 .group-cols__advisory {
   font-size: 11px;
-  color: #94A3B8;
+  color: var(--oc-gray-text);
   font-style: italic;
   margin-top: 6px;
 }

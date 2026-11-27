@@ -35,7 +35,7 @@ html,
 }
 
 a {
-  color: colors.$kobo-blue;
+  color: var(--oc-blue-text);
   text-decoration: none;
 }
 

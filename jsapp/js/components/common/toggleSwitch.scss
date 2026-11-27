@@ -25,7 +25,7 @@
     position: relative;
     width: 30px;
     height: 20px;
-    background-color: colors.$kobo-gray-500;
+    background-color: var(--oc-gray-ui);
     transition: 0.3s cubic-bezier(1, 0, 0.5, 1);
     border-radius: 34px;
 
@@ -52,7 +52,7 @@
   }
 
   input:checked + .toggle-switch__slider {
-    background-color: colors.$kobo-teal;
+    background-color: var(--oc-teal-ui);
 
     &::before {
       transform: translateX(10px);

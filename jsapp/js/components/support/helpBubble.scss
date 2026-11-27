@@ -42,7 +42,7 @@ $s-help-bubble-row-spacing: 20px;
 
   .help-bubble__back,
   .help-bubble__close {
-    background-color: rgba(colors.$kobo-gray-700, 0.5);
+    background-color: var(--oc-gray-text);
     color: colors.$kobo-white;
   }
 }
@@ -67,11 +67,11 @@ $s-help-bubble-row-spacing: 20px;
   border-left: 3px solid transparent;
 
   .help-bubble--open & {
-    color: colors.$kobo-teal;
+    color: var(--oc-teal-text);
   }
 
   &:hover {
-    color: colors.$kobo-teal;
+    color: var(--oc-teal-text);
 
     .help-bubble__trigger-counter {
       background-color: colors.$kobo-teal;
@@ -92,7 +92,7 @@ $s-help-bubble-row-spacing: 20px;
   border-color: variables.$drawer-background;
   top: 2px;
   border-width: 0 0 2px 2px;
-  background: colors.$kobo-mid-red;
+  background: var(--oc-red-text);
   border-radius: 50%;
   font-size: 10px;
   line-height: 1.3;
@@ -217,7 +217,7 @@ $s-help-bubble-row-spacing: 20px;
   color: colors.$kobo-gray-700;
 
   &:hover {
-    color: colors.$kobo-blue;
+    color: var(--oc-blue-text);
 
     .k-icon {
       color: inherit;
@@ -225,7 +225,7 @@ $s-help-bubble-row-spacing: 20px;
   }
 
   &:active {
-    color: colors.$kobo-teal;
+    color: var(--oc-teal-text);
   }
 }
 

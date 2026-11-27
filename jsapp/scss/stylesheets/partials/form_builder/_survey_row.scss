@@ -93,13 +93,13 @@
 .btn--addrow:focus {
   opacity: 1;
   pointer-events: auto;
-  background-color: colors.$kobo-blue;
+  background-color: var(--oc-blue-text);
   z-index: z-indexes.$z-form-builder-add-row;
 }
 
 .btn--addrow:focus ~ .survey__row__spacer-rule {
   opacity: 1;
-  background-color: colors.$kobo-blue;
+  background-color: var(--oc-blue-text);
 }
 
 // duplicated inside .btn--addrow, where
@@ -433,7 +433,7 @@ tr .scorecell__radio:hover {
   padding: 8px 10px;
   border: 0;
   border-radius: 4px;
-  background-color: colors.$kobo-gray-500;
+  background-color: var(--oc-gray-text);
   color: colors.$kobo-white;
   font-weight: 600;
   text-transform: uppercase;
@@ -449,7 +449,7 @@ tr .scorecell__radio:hover {
   // when debugging, it's helpful to mock :hover
   // &:hover, &.hover {
   &:hover {
-    background-color: colors.$kobo-blue;
+    background-color: var(--oc-blue-text);
     // see the comment on .btn--addrow:focus above — same nested-group
     // overlap fix, mouse side.
     z-index: z-indexes.$z-form-builder-add-row;
@@ -457,7 +457,7 @@ tr .scorecell__radio:hover {
 }
 
 .btn--addrow:hover ~ .survey__row__spacer-rule {
-  background-color: colors.$kobo-blue;
+  background-color: var(--oc-blue-text);
 }
 
 .survey__row__spacer-rule {

@@ -36,7 +36,7 @@ $s-icon-xl: 28px;
 }
 
 .k-icon.k-icon--color-teal {
-  color: colors.$kobo-teal;
+  color: var(--oc-teal-ui);
 }
 
 .k-icon.k-icon--color-storm {
@@ -44,7 +44,7 @@ $s-icon-xl: 28px;
 }
 
 .k-icon.k-icon--color-mid-red {
-  color: colors.$kobo-mid-red;
+  color: var(--oc-red-ui);
 }
 
 .k-icon.k-icon--color-blue {
@@ -52,5 +52,5 @@ $s-icon-xl: 28px;
 }
 
 .k-icon.k-icon--color-amber {
-  color: colors.$kobo-amber;
+  color: var(--oc-amber-ui);
 }

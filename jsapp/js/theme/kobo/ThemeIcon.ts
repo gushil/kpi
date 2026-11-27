@@ -13,7 +13,7 @@ export const ThemeIconThemeKobo = ThemeIcon.extend({
           '--ti-bg': theme.colors.blue[9],
         }),
         ...(props.variant === 'light-teal' && {
-          '--ti-color': theme.colors.teal[4],
+          '--ti-color': 'var(--oc-teal-ui-on-grey)',
           '--ti-bg': theme.colors.teal[6],
         }),
         ...(props.variant === 'transparent' && {

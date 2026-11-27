@@ -62,7 +62,7 @@ describe('global focus indicator', () => {
     expect(rules.slice(-3)).toEqual([
       {
         selector: ':focus-visible',
-        decls: { outline: '2px solid var(--oc-focus, #0070dc)', 'outline-offset': '2px' },
+        decls: { outline: '2px solid var(--oc-focus)', 'outline-offset': '2px' },
       },
       {
         selector: ':focus:not(:focus-visible)',
@@ -70,7 +70,7 @@ describe('global focus indicator', () => {
       },
       {
         selector: '.oc-on-dark :focus-visible',
-        decls: { 'outline-color': 'var(--oc-focus-on-dark, #ffffff)' },
+        decls: { 'outline-color': 'var(--oc-focus-on-dark)' },
       },
     ])
   }, 30000)

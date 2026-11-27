@@ -54,7 +54,7 @@ $badge-font-l: 14px;
 }
 
 .color-light-green {
-  color: colors.$kobo-dark-green;
+  color: var(--oc-green-text);
   background-color: colors.$kobo-light-green;
 }
 

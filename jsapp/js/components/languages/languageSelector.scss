@@ -28,7 +28,7 @@
 // The arrow icon
 .language-selector__search-box-row > .k-icon {
   margin: 0 20px;
-  color: colors.$kobo-gray-400;
+  color: var(--oc-gray-ui);
   transform: translateY(11px);
 }
 
@@ -38,7 +38,7 @@
 
 .language-selector__source-label,
 .language-selector__search-box-label {
-  color: colors.$kobo-gray-600;
+  color: var(--oc-gray-text);
   font-size: 12px;
   line-height: 1;
   display: block;
@@ -63,12 +63,12 @@
 
 .language-selector__source-language > .k-icon {
   margin-right: 6px;
-  color: colors.$kobo-gray-500;
+  color: var(--oc-gray-ui);
 }
 
 .language-selector__selected-language,
 .language-selector__search-box {
-  border: 2px solid colors.$kobo-gray-300;
+  border: 2px solid var(--oc-gray-ui);
   border-radius: 6px;
   height: 40px;
   line-height: 40px - (2 * 2px); // minus the border
@@ -85,7 +85,7 @@
     pointer-events: none;
     position: absolute;
     left: 12px;
-    color: colors.$kobo-gray-400;
+    color: var(--oc-gray-ui);
   }
 }
 
@@ -97,7 +97,7 @@
 // ring for it. `:has()` (not `:focus-within`) so the clear button, which gets
 // the global ring itself, doesn't also ring the box.
 .language-selector__search-box:has(> .language-selector__search-box-input:focus-visible) {
-  outline: 2px solid var(--oc-focus, #0070dc);
+  outline: 2px solid var(--oc-focus);
   outline-offset: 2px;
 }
 
@@ -121,7 +121,7 @@
 .language-selector__search-box-input {
   &::placeholder {
     opacity: 1;
-    color: colors.$kobo-gray-600;
+    color: var(--oc-gray-text);
   }
 
   &:focus {
@@ -139,7 +139,7 @@
 .language-selector__clear-search-box {
   @include mixins.buttonReset;
   margin-right: 12px;
-  color: colors.$kobo-gray-400;
+  color: var(--oc-gray-text);
 
   &:hover {
     color: colors.$kobo-gray-800;
