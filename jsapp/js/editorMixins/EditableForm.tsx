@@ -52,6 +52,7 @@ import {
   update_states,
 } from '#/constants'
 import envStore from '#/envStore'
+import { shouldFocusOnOpen } from '#/escapeToParent'
 import { useSafeUsernameStorageKey } from '#/hooks/useSafeUsernameStorageKey'
 import { LogicBuilderErrorBoundary } from '#/openclinica/LogicBuilderErrorBoundary'
 import {
@@ -308,6 +309,14 @@ export default function EditableForm(props: EditableFormProps) {
       )
     }
   }, [state.asset])
+
+  const editorShown = state.isNewAsset || !!state.asset
+  useEffect(() => {
+    // Once, when the header with the name field first renders.
+    if (editorShown && shouldFocusOnOpen()) {
+      document.getElementById('nameField')?.focus()
+    }
+  }, [editorShown])
 
   useEffect(() => {
     loadAsideSettings()

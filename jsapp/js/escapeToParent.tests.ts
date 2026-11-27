@@ -1,5 +1,5 @@
 import chai from 'chai'
-import { initEscapeToParent } from '#/escapeToParent'
+import { initEscapeToParent, shouldFocusOnOpen } from '#/escapeToParent'
 
 function press(init: KeyboardEventInit = {}, preventDefault = false) {
   const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true, ...init })
@@ -60,5 +60,22 @@ describe('escapeToParent', () => {
     embedded = window
     press()
     chai.expect(postMessage.mock.calls.length).to.equal(0)
+  })
+})
+
+describe('shouldFocusOnOpen', () => {
+  const other = {} as Window
+
+  it('is true only when embedded and nothing has focus', () => {
+    chai.expect(shouldFocusOnOpen(other)).to.equal(true)
+    chai.expect(shouldFocusOnOpen(window)).to.equal(false)
+    chai.expect(shouldFocusOnOpen(null)).to.equal(false)
+  })
+
+  it('is false when an element already has focus', () => {
+    const button = document.body.appendChild(document.createElement('button'))
+    button.focus()
+    chai.expect(shouldFocusOnOpen(other)).to.equal(false)
+    button.remove()
   })
 })

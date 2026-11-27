@@ -99,7 +99,15 @@ module.exports = do ->
 
       @scrollFormBuilder('+=220') unless @insertBefore
       @$('.questiontypelist__item').click _.bind(@onSelectNewQuestionType, @)
-      # OpenClinica: keyboard navigation (arrow keys + ENTER) intentionally removed
+      # OpenClinica: page-wide arrow-key navigation stays removed (OC-27826).
+      # Each type is a Tab stop; Enter or Space on it selects it.
+      @$('.questiontypelist__item').on 'keydown', (evt) =>
+        if evt.key in ['Enter', ' ']
+          evt.preventDefault()
+          # the editor's window Enter handler would click the item a second time
+          evt.stopPropagation()
+          @onSelectNewQuestionType(evt)
+        return
       return
 
     shrink: ->

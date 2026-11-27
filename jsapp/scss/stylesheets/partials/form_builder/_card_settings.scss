@@ -314,10 +314,6 @@
   flex-direction: column;
   gap: 12px;
   min-width: 0;
-
-  // Enforce fixed visual order regardless of DOM insertion order
-  .xlf-dv-oc_description  { order: 2; }
-  .xlf-dv-oc_external     { order: 3; }
 }
 
 // Primary layout: CSS Grid outer — one row, two independent columns

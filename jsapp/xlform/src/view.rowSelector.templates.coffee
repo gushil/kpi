@@ -18,7 +18,7 @@ module.exports = do ->
 
   xlfRowSelector.cell = (atts) ->
       template = """
-        <div class="questiontypelist__item" data-menu-item="#{atts.id}">
+        <div class="questiontypelist__item" data-menu-item="#{atts.id}" role="button" tabindex="0">
           <i class="#{atts.iconClassName}"></i>
           #{atts.label}
         </div>

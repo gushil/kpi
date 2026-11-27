@@ -177,14 +177,14 @@ module.exports = do ->
               <div class="js-appearance-body card__settings__appearance-body"></div>
             </div>
             <div class="js-appearance-section appearance-section appearance-section--hidden">
-              <div class="card__settings__appearance-header js-appearance-section-toggle" aria-expanded="false">
+              <div class="card__settings__appearance-header js-appearance-section-toggle" role="button" tabindex="0" aria-expanded="false">
                 <span class="card__settings__appearance-title">#{t('Appearance')}</span>
                 <span class="js-appearance-pill card__settings__appearance-pill"></span>
                 <i class="k-icon k-icon-angle-down card__settings__appearance-toggle__icon" aria-hidden="true"></i>
               </div>
               <div class="js-appearance-card-content appearance-card-content is-collapsed"></div>
             </div>
-            <div class="card__settings__advanced-toggle js-card-settings-advanced-toggle" aria-expanded="false" aria-controls="js-card-settings-row-options-advanced">
+            <div class="card__settings__advanced-toggle js-card-settings-advanced-toggle" role="button" tabindex="0" aria-expanded="false" aria-controls="js-card-settings-row-options-advanced">
               <span>#{t('Advanced options')}</span>
               <i class="k-icon k-icon-angle-down card__settings__advanced-toggle__icon" aria-hidden="true"></i>
             </div>
@@ -253,7 +253,7 @@ module.exports = do ->
           <i class="k-icon"></i>
         </div>
         <i class="group__caret js-toggle-group-expansion k-icon k-icon-caret-down js-icon-button" role="button" tabindex="0" aria-expanded="true" aria-label="#{t("Expand / collapse group")}"></i>
-        <input type="text" class="card__header-title js-card-label js-cancel-select-row js-cancel-sort" dir="auto">
+        <input type="text" aria-label="#{t("Group label")}" class="card__header-title js-card-label js-cancel-select-row js-cancel-sort" dir="auto">
         <div class="card__buttons">
           <span class="card__buttons__button card__buttons__button--settings card__buttons__button--gray js-toggle-card-settings js-icon-button" role="button" tabindex="0" aria-label="#{t("Group settings")}">
             <i class="k-icon k-icon-edit" aria-hidden="true"></i>

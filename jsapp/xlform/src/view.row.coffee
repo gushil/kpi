@@ -779,6 +779,13 @@ module.exports = do ->
           $advanced.addClass('is-collapsed')
           $toggle.removeClass('is-expanded')
           $toggle.attr('aria-expanded', 'false')
+      @cardSettingsWrap.off('keydown.settingsToggle')
+      # stopPropagation: the window Enter handler in view.surveyApp would click a second time.
+      @cardSettingsWrap.on 'keydown.settingsToggle', '.js-card-settings-advanced-toggle, .js-appearance-section-toggle', (evt) ->
+        if evt.which in [13, 32]
+          evt.preventDefault()
+          evt.stopPropagation()
+          $(evt.currentTarget).trigger('click')
       @cardSettingsWrap.off('click.appearanceToggle')
       @cardSettingsWrap.on 'click.appearanceToggle', '.js-appearance-section-toggle', (evt) =>
         evt.preventDefault()

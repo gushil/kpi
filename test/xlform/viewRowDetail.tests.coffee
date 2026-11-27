@@ -1953,3 +1953,47 @@ do ->
       @mixin_ctx.afterRender()
       expect(@$el.find('select').val()).toBe('signature')
       expect(@detail.get('value')).toBe('signature')
+
+  describe 'view.row: settings toggles from the keyboard', ->
+    beforeEach ->
+      global.TextEncoder ?= require('util').TextEncoder
+      $.fn.sortable ?= -> this
+      sessionStorage.setItem('kpi.editable-form.form-style', '')
+      $model = require('../../jsapp/xlform/src/_model')
+      $view = require('../../jsapp/xlform/src/_view')
+      @survey = $model.Survey.load(survey: [['type', 'name', 'label'], ['text', 'q1', 'Question1']])
+      @div = $('<div>').prependTo('body')
+      @app = new $view.SurveyApp({survey: @survey, ngScope: {}})
+      @div.append(@app.$el)
+      @app.render()
+      @app.$('.js-toggle-card-settings').first().click()
+      @press = (selector, which) =>
+        $toggle = @app.$(selector).first()
+        # Focus it: the window Enter handler in view.surveyApp clicks the focused element.
+        $toggle.focus()
+        evt = $.Event('keydown', which: which, key: {13: 'Enter', 32: ' ', 65: 'a'}[which])
+        $toggle.trigger(evt)
+        [$toggle, evt]
+    afterEach ->
+      @div.remove()
+      sessionStorage.removeItem('kpi.editable-form.form-style')
+    it 'renders the advanced toggle as a focusable button', ->
+      $toggle = @app.$('.js-card-settings-advanced-toggle').first()
+      expect($toggle.attr('role')).toBe('button')
+      expect($toggle.attr('tabindex')).toBe('0')
+    it 'expands and collapses advanced options on Enter and Space', ->
+      [$toggle, evt] = @press('.js-card-settings-advanced-toggle', 13)
+      expect($toggle.attr('aria-expanded')).toBe('true')
+      expect(evt.isPropagationStopped()).toBe(true)
+      [$toggle, evt] = @press('.js-card-settings-advanced-toggle', 32)
+      expect($toggle.attr('aria-expanded')).toBe('false')
+      expect(evt.isDefaultPrevented()).toBe(true)
+    it 'toggles the appearance section once on Enter and Space', ->
+      [$toggle, evt] = @press('.js-appearance-toggle', 13)
+      expect($toggle.attr('aria-expanded')).toBe('true')
+      expect(evt.isPropagationStopped()).toBe(true)
+      [$toggle] = @press('.js-appearance-toggle', 32)
+      expect($toggle.attr('aria-expanded')).toBe('false')
+    it 'ignores other keys', ->
+      [$toggle] = @press('.js-card-settings-advanced-toggle', 65)
+      expect($toggle.attr('aria-expanded')).toBe('false')

@@ -418,6 +418,7 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
     const hasDetailsEditable = assetType === ASSET_TYPES.template.id || assetType === ASSET_TYPES.collection.id
     const isCollection = assetType === ASSET_TYPES.collection.id
     const assetName = assetUtils.getAssetDisplayName(this.props.asset).final
+    const menuIdPrefix = `move-${this.props.asset.uid}`
     const downloads = isCollection ? [] : this.props.asset.downloads.filter((dl) => dl.format !== 'xml')
 
     return (
@@ -492,7 +493,11 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
             }
           >
             {assetType !== ASSET_TYPES.survey.id && this.props.asset.parent !== null && (
-              <bem.PopoverMenu__link onClick={this.moveToCollection.bind(this, null)}>
+              <bem.PopoverMenu__link
+                id={`${menuIdPrefix}-remove`}
+                role='option'
+                onClick={this.moveToCollection.bind(this, null)}
+              >
                 <i className='k-icon k-icon-folder-out' />
                 {t('Remove from collection')}
               </bem.PopoverMenu__link>
@@ -511,6 +516,9 @@ class AssetActionButtons extends React.Component<AssetActionButtonsProps, AssetA
                     const displayName = assetUtils.getAssetDisplayName(collection).final
                     return (
                       <bem.PopoverMenu__item
+                        id={`${menuIdPrefix}-${collection.uid}`}
+                        role='option'
+                        aria-disabled={isAssetParent || undefined}
                         onClick={this.moveToCollection.bind(this, collection.url)}
                         key={collection.uid}
                         title={displayName}

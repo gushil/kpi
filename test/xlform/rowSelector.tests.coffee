@@ -479,3 +479,39 @@ do ->
       selector3.line = $('<div class="line"><input value=""/></div>')
       selector3.onSelectNewQuestionType(buildPickerEvent('pii_encrypted'))
       expect(survey3.rows.at(0).getValue('bind::oc:external')).toBe('contactdata')
+
+  describe 'view.rowSelector: question type picker keys', ->
+
+    beforeEach ->
+      window.xlfHideWarnings = true
+      @survey = new $model.Survey()
+      @selector = buildRowSelector(survey: @survey)
+      @selector.hide = ->
+      @selector.scrollFormBuilder = ->
+      $(document.body).append(@selector.el)
+      @selector.show_picker(preventDefault: ->)
+      @item = @selector.$('.questiontypelist__item').first()
+      @windowKeys = 0
+      $(window).on 'keydown.pickerTest', => @windowKeys++
+
+    afterEach ->
+      $(window).off 'keydown.pickerTest'
+      $(@selector.el).remove()
+      window.xlfHideWarnings = false
+
+    it 'makes each type a Tab stop with a button role', ->
+      expect(@item.attr('tabindex')).toBe('0')
+      expect(@item.attr('role')).toBe('button')
+
+    it 'adds one row on Enter and keeps the key from the window handler', ->
+      @item.trigger($.Event('keydown', key: 'Enter'))
+      expect(@survey.rows.length).toBe(1)
+      expect(@windowKeys).toBe(0)
+
+    it 'adds one row on Space', ->
+      @item.trigger($.Event('keydown', key: ' '))
+      expect(@survey.rows.length).toBe(1)
+
+    it 'ignores other keys', ->
+      @item.trigger($.Event('keydown', key: 'ArrowDown'))
+      expect(@survey.rows.length).toBe(0)

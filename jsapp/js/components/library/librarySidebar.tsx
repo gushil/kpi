@@ -271,6 +271,8 @@ class LibrarySidebar extends Reflux.Component<any, any> {
                     >
                       <bem.PopoverMenu__link
                         m={'rename'}
+                        id={`collection-${collection.uid}-rename`}
+                        role='option'
                         onClick={() => this.renameCollection(collection)}
                         data-collection-uid={collection.uid}
                         data-collection-name={collection.name}
@@ -280,6 +282,8 @@ class LibrarySidebar extends Reflux.Component<any, any> {
                       </bem.PopoverMenu__link>
                       <bem.PopoverMenu__link
                         m={'delete'}
+                        id={`collection-${collection.uid}-delete`}
+                        role='option'
                         onClick={() => this.deleteCollection(collection)}
                         data-collection-uid={collection.uid}
                       >

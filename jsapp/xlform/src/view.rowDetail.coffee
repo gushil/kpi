@@ -1490,7 +1490,11 @@ module.exports = do ->
       $toggle.off('click.appearanceToggle keydown.appearanceToggle')
       $toggle.on 'click.appearanceToggle', => toggleSection()
       $toggle.on 'keydown.appearanceToggle', (evt) =>
-        toggleSection() if evt.key in ['Enter', ' ']
+        if evt.key in ['Enter', ' ']
+          # stopPropagation: the window Enter handler in view.surveyApp would toggle a second time.
+          evt.preventDefault()
+          evt.stopPropagation()
+          toggleSection()
 
       # Keep pill fresh when model changes from outside (e.g. loading)
       @listenTo @model, 'change:value', =>
@@ -1994,6 +1998,7 @@ module.exports = do ->
         .on 'keydown.groupColsToggle', (evt) =>
           if evt.key in ['Enter', ' ']
             evt.preventDefault()
+            evt.stopPropagation()
             $header.trigger('click')
 
     _writeWidthValue: (widthSlug) ->
